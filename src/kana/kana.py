@@ -1,0 +1,34 @@
+import typer
+import random
+from kana.romkan import to_hepburn
+
+HIRA = ['が ぎ ぐ げ ご ざ じ ず ぜ ぞ だ ぢ づ で ど ば び ぶ べ ぼ ぱ ぴ ぷ ぺ ぽ',
+        'あ い う え お か き く け こ さ し す せ そ た ち つ て と ' + \
+        'な に ぬ ね の は ひ ふ へ ほ ま み む め も や ゆ よ ら り る れ ろ ' + \
+        'わ を ん ぁ ぃ ぅ ぇ ぉ ゃ ゅ ょ っ']
+KATA = ['ガ ギ グ ゲ ゴ ザ ジ ズ ゼ ゾ ダ ヂ ヅ デ ド バ ビ ブ ベ ボ パ ピ プ ペ ポ',
+        'ア イ ウ エ オ カ キ ク ケ コ サ シ ス セ ソ タ チ ツ テ ト ' + \
+        'ナ ニ ヌ ネ ノ ハ ヒ フ ヘ ホ マ ミ ム メ モ ヤ ユ ヨ ラ リ ル レ ロ ' + \
+        'ワ ヲ ン ァ ィ ゥ ェ ォ ャ ュ ョ ッ']
+
+HIRA_LIST = "".join(HIRA).split()
+KATA_LIST = "".join(KATA).split()
+
+app = typer.Typer()
+
+
+@app.command()
+def main():
+    kata, hira = random.choice(list(zip(KATA_LIST, HIRA_LIST)))
+    hepburn = to_hepburn(kata)
+    print(kata)
+    input()
+    print(kata, hira)
+    print(hira)
+    input()
+    print(hepburn)
+
+
+
+if __name__ == "__main__":
+        app()
